@@ -1,6 +1,8 @@
 % ENGI 9821 — Comparative Notch Filter Study
 %  Paula Ebubechukwu Uwe | 202583591
-clear; clc; close all;
+clear; 
+clc; 
+close all;
 
 % 1. SIGNAL
 fs = 8000; f0 = 1000; w0 = 2*pi*f0/fs;
@@ -12,7 +14,7 @@ t      = (0:N-1)'/fs;
 A      = 2.0;
 tone   = A*sin(2*pi*f0*t);
 x      = speech + tone;
-SNR_in = 10*log10(mean(speech.^2)/(A^2/2));
+SNR_in = 10*log10(mean(speech.^2)/(A^2/2)); % using A^2/2 intead of what i used in my report is negligible  
 
 
 % 2. Specifications 
@@ -36,7 +38,7 @@ b_pz = b_pz*(polyval(a_pz,1)/polyval(b_pz,1));% Normalize b so that DC gain = 1,
 
 % Filter 5 — FIR Parks-McClellan
 % firpmord estimates order 426 to fully meet spec;
-% order 100 is chosen as a practically constrained design
+% order 100 is chosen instead because it is a practically constrained design
 hBW = 63.65;
 trans = 25;
 f1 = (f0 - hBW - trans)/ (fs/2);   % lower passband edge
@@ -112,7 +114,7 @@ xlabel('Hz'); ylabel('Samples'); xlim([0 2000]); ylim([-20 120]);
 title('Group Delay'); legend; grid on;
 
 
-% 9. POLE-ZERO — IIR Notch only
+% 9. POLE-ZERO for IIR Notch only
 figure;
 zplane(b_pz, a_pz);
 title('Pole-Zero Plot: IIR Notch Filter');
@@ -120,7 +122,7 @@ grid on;
 
 
 % 10. SPECTROGRAMS
-% [] forces default nfft so that fs is correctly read as sample rate (Hz axis)
+% [] forces default nfft so that fs is correctly read as sample rate
 figure;
 subplot(1,3,1); spectrogram(x,hamming(256),192,[],fs,'yaxis');  title('Noisy');
 subplot(1,3,2); spectrogram(y_all{1},hamming(256),192,[],fs,'yaxis'); title('IIR Notch');
