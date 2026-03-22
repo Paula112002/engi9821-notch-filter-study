@@ -18,7 +18,7 @@ SNR_in = 10*log10(mean(speech.^2)/(A^2/2)); % using A^2/2 intead of what i used 
 
 
 % 2. Specifications 
-Rp = 1; Rs = 40;
+Rp = 1; Rs = 40; %MATLAB's cheby1 and ellip require positive ripple values, so I used the magnitude directly. The *ord functions accept either.
 Wp = [950 1050]/(fs/2);
 Ws = [975 1025]/(fs/2);
 
